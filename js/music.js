@@ -1,14 +1,14 @@
 // Background music: original grooves synthesised live with Web Audio.
 // No audio files, so there is nothing to license. Soft by default.
-// Two original grooves; SONG picks the one that plays. "greek" = upbeat Greek summer-pop style,
-// "funk" = the earlier funky game-show groove.
-const SONG = "greek";
-const BPM = SONG === "greek" ? 122 : 108, STEP = 60 / BPM / 4, SWING = SONG === "greek" ? 0 : 0.16;
+// Original grooves; SONG picks the one that plays. "meds" = urgent hospital-drama theme
+// (driving pulse, heart-monitor beeps, heroic brass), "greek" = Greek summer-pop, "funk" = game-show groove.
+const SONG = "meds";
+const BPM = SONG === "meds" ? 132 : SONG === "greek" ? 122 : 108, STEP = 60 / BPM / 4, SWING = SONG === "greek" ? 0 : 0.16;
 const VOL = 0.04;
 let ctx = null, master = null, bus = null, noiseBuf = null;
 let timer = null, nextT = 0, step = 0;
 let wanted = false, ducked = false, muted = false;
-try { muted = localStorage.getItem("reelfaith-mute") === "1" } catch (e) { }
+try { muted = localStorage.getItem("reelmeds-mute") === "1" } catch (e) { }
 
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 // 8-bar loop. Chords as MIDI notes: Em9, A13, Dm9, G13, Em9, A13, Cmaj7, B7#9
@@ -138,9 +138,50 @@ function scheduleFunk(s, t) {
   const riff = bar === 3 ? RIFF4 : bar === 7 ? RIFF8 : null;
   if (riff) for (const [st, m, l] of riff) if (st === i) brass(t, m - 12, l * STEP * .95);
 }
+
+/* --- Hospital drama: D minor (Dm-Bb-F-C), driving 8th-note pulse, heart-monitor beep, heroic brass lead --- */
+const M_CH = [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]];
+const M_ROOT = [38, 34, 41, 36];
+// Lead per bar: [step, midi, length in 16ths]
+const M_MEL = [
+  [[0, 69, 8], [8, 74, 4], [12, 72, 4]],
+  [[0, 70, 6], [6, 69, 2], [8, 67, 8]],
+  [[0, 65, 4], [4, 69, 4], [8, 72, 8]],
+  [[0, 72, 4], [4, 74, 2], [6, 72, 2], [8, 67, 8]],
+  [[0, 69, 8], [8, 74, 4], [12, 76, 4]],
+  [[0, 77, 6], [6, 76, 2], [8, 74, 8]],
+  [[0, 72, 4], [4, 77, 4], [8, 81, 8]],
+  [[0, 79, 4], [4, 76, 4], [8, 74, 8]]
+];
+function beep(t, f = 988) {
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .005); g.gain.setValueAtTime(.09, t + .1); g.gain.exponentialRampToValueAtTime(0.0001, t + .14);
+  o.connect(g); g.connect(bus); o.start(t); o.stop(t + .16);
+}
+function arpNote(t, m) {
+  const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = "square"; o.frequency.value = hz(m);
+  f.type = "lowpass"; f.frequency.value = 2200; env(g, t, .003, .03, .09); o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + .12);
+}
+function tom(t, f0, v) {
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .55, t + .2);
+  env(g, t, .002, v, .3); o.connect(g); g.connect(bus); o.start(t); o.stop(t + .35);
+}
+function scheduleMeds(s, t) {
+  const bar = Math.floor(s / 16) % 8, i = s % 16, loop = Math.floor(s / 128), ch = M_CH[bar % 4];
+  if (i === 0) pad(t, ch.map(n => n + 12), STEP * 16);
+  if (i === 0 || i === 8) kick(t);
+  if (i === 3 || i === 11) kick(t); // lub-dub heartbeat feel
+  if (i === 4 || i === 12) snare(t, .7);
+  if (i % 2 === 0) noise(t, i % 4 === 2 ? .09 : .05, "highpass", 8000, .04);
+  if (i % 2 === 0) bass(t, M_ROOT[bar % 4] + (i % 8 === 6 ? 12 : 0), STEP * 1.5);
+  arpNote(t, ch[[0, 1, 2, 1][i % 4]] + 24);
+  if (i === 0) beep(t);
+  if (bar === 7 && i >= 8) tom(t, 180 - (i - 8) * 12, .5); // tom fill into the next round
+  if (loop % 2 === 1 || bar >= 4) for (const [st, m, l] of M_MEL[bar]) if (st === i) brass(t, m - 12, l * STEP * .95);
+}
 function tick() {
   while (nextT < ctx.currentTime + 0.12) {
-    (SONG === "greek" ? scheduleGreek : scheduleFunk)(step, nextT + (step % 2 ? SWING * STEP : 0));
+    (SONG === "meds" ? scheduleMeds : SONG === "greek" ? scheduleGreek : scheduleFunk)(step, nextT + (step % 2 ? SWING * STEP : 0));
     step++; nextT += STEP;
   }
 }
@@ -169,7 +210,7 @@ export const music = {
   // Pause while a clip plays.
   duck(on) { ducked = !!on; apply() },
   isMuted: () => muted,
-  setMuted(m) { muted = !!m; try { localStorage.setItem("reelfaith-mute", muted ? "1" : "0") } catch (e) { } listeners.forEach(f => f(muted)); if (!muted) unlock(); apply() },
+  setMuted(m) { muted = !!m; try { localStorage.setItem("reelmeds-mute", muted ? "1" : "0") } catch (e) { } listeners.forEach(f => f(muted)); if (!muted) unlock(); apply() },
   toggle() { music.setMuted(!muted) },
   onChange(f) { listeners.add(f) },
   state: () => ({ playing: !!timer, gain: master ? +master.gain.value.toFixed(3) : 0, wanted, ducked, muted })
