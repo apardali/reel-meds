@@ -7,13 +7,17 @@ Play on the TV, and everyone answers on their phone. It runs on the same engine 
 **Play:** https://apardali.github.io/reel-meds/
 
 ## Categories
+Reel Meds is mostly about real medicine. Show trivia is a smaller side category.
+
 | Category | What it asks |
 |---|---|
-| Grey's Anatomy · Chicago Med · Scrubs (Revival) · The Pitt (Max) · 9-1-1 (ABC) | Show trivia: characters, cast, famous storylines |
-| **Real or TV-Fake?** | Is this TV moment medically accurate? (shocking a flatline, a pen in the throat, waking from a coma…) |
-| **Doctor's Orders** | Pick the right clinical call: anaphylaxis, tension pneumothorax, overdoses, sepsis, STEMI and more |
+| **Real or TV-Fake?** | Is this TV moment medically accurate? (shocking a flatline, a pen in the throat, Izzie's LVAD wire, rabies in Scrubs' transplant…) |
+| **Diagnose It** | Read the symptoms and name the diagnosis (thunderclap headache, ectopic pregnancy, tamponade, serotonin syndrome…) |
+| **Doctor's Orders** | Pick the right clinical call: anaphylaxis, tension pneumothorax, overdoses and antidotes, sepsis, STEMI, unstable arrhythmias and more |
+| **Medical Trivia** | Real medical facts and history: anatomy, physiology, ECGs, Hippocrates, Banting and Best, Papanicolaou… |
+| **Show Trivia** | Grey's Anatomy, Chicago Med, Scrubs, The Pitt and 9-1-1 |
 
-There are 126 questions: 46 easy, 58 medium and 22 hard. Choose Easy, Medium, Hard or Mixed on the setup screen. Medical answers follow current resuscitation, trauma and emergency guidance. They're for a game, not clinical advice.
+There are 180 questions: 60 easy, 78 medium and 42 hard. About 1 in 9 are show trivia. Choose Easy, Medium, Hard or Mixed on the setup screen. Medical answers follow current resuscitation, trauma and emergency guidance. They're for a game, not clinical advice.
 
 ## Clips
 `data/clips.json` maps a clip key to a YouTube video: `"yt:VIDEOID"`, or `"yt:VIDEOID@START-END"` to play only part of it (times in seconds). A question with a clip plays the video first, and its answers appear after 25 seconds. It's only dealt when its clip is set. If a video won't play (it was removed, or embedding is off), the question carries on without it.
