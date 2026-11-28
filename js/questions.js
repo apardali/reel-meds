@@ -209,7 +209,7 @@ const RAW = [
  ["shows","hard","Lexie tells Mark she loves him and says he's like a…",["Disease", "Song", "Ghost", "Storm"],"greys-lexie"],
  ["shows","med","Where is Meredith when she learns she has won the Harper Avery Award?",["In an operating room", "At home with her kids", "At the awards gala", "In the chief's office"],"greys-harper"],
  ["shows","hard","The Harper Avery Award is later renamed the…",["Catherine Fox Award", "Ellis Grey Award", "Richard Webber Award", "Derek Shepherd Award"],"greys-award"],
- ["shows","easy","Meredith fires up a new class with Derek's famous line: \"It's a beautiful day to…\"",["Save lives", "Cut", "Learn something", "Be a surgeon"],"greys-beautiful-day"],
+ ["shows","easy","Complete Derek Shepherd's famous line: \"It's a beautiful day to…\"",["Save lives", "Cut", "Learn something", "Be a surgeon"],"greys-beautiful-day"],
  ["shows","med","George's nickname 007 comes from his first surgery. What does it stand for?",["License to kill", "Secret agent", "Seven stitches", "Seven minutes in surgery"],"greys-007"],
  ["shows","med","Dr. Cox thinks he's at his son's birthday party. Where is he really?",["Ben's funeral", "A hospital board meeting", "His own wedding", "J.D.'s apartment"],"scrubs-ben"],
  ["shows","easy","Which song plays as Dr. Cox learns his transplant patients have died?",["How to Save a Life", "Fix You", "Hallelujah", "Chasing Cars"],"scrubs-my-lunch"],
@@ -238,7 +238,7 @@ const RAW = [
  ["shows","hard","What magnitude is the earthquake in this episode?",["7.1", "5.4", "8.8", "6.0"],"911-quake"],
  ["shows","med","Where is Buck when lightning strikes him?",["At the top of a ladder", "In the station kitchen", "On the beach", "In the ambulance"],"911-lightning"],
  ["body","med","Lightning hits a man buried in sand. What can lightning turn sand into?",["Glass", "Salt", "Concrete", "Diamond"],"911-sand"],
- ["shows","med","After being struck by lightning, Buck can suddenly…",["Do hard math in his head", "Speak Spanish", "Play the piano", "See in the dark"],"911-math"],
+ ["shows","med","After the lightning strike, Buck ends up…",["In a coma", "Blind for a week", "With total amnesia", "Paralysed"],"911-math"],
 ];
 // Pictures for existing questions: question text → [Wikimedia Commons file, credit]
 export const IMG_FOR = {};
