@@ -28,3 +28,6 @@ Built-in clips: the Pitt trailer and "Dr. Robby welcomes new doctors" clip, the 
 Edit `js/questions.js`. Each row is `[topic, level, question, [correct, wrong, wrong, wrong], extra]`. Put the correct answer first; options are shuffled in play. `extra` is optional: either a clip key, or `{img:"Commons file.jpg", cr:"credit"}` for a picture.
 
 You can also use **Admin** (bottom right) to add your own video clips with questions.
+
+## More clips (Nov 2026)
+49 clips in all. 40 famous scenes were added across Grey's Anatomy, Scrubs, Chicago Med, The Pitt and 9-1-1, each with a question about the scene. Clip questions come up about 3 in 10 questions. Many clips are fan uploads, so use **Admin → Check clips** on your TV to find any YouTube blocks, then swap them in `data/clips.json`.

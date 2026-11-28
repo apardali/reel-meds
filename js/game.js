@@ -152,6 +152,9 @@ function mixDeck(list, n) {
   // Mix it up: never the same kind of question twice in a row, and avoid the same franchise back to back.
   // Kinds are picked at random, weighted by the square root of how many questions they have, so big kinds don't dominate.
   const groups = new Map(); for (const q of first) { if (!groups.has(q.c)) groups.set(q.c, []); groups.get(q.c).push(q) }
+  // Clip questions are the heart of the game: within each category they tend to come up first (roughly 3–4 in 10 questions).
+  const rk = new Map(first.map(q => [q, Math.random() * (q.hard ? 0.3 : 1)]));
+  for (const arr of groups.values()) arr.sort((x, y) => rk.get(x) - rk.get(y));
   const fr = q => q.f || q.c, out = []; let lastC = null, lastF = null;
   while (out.length < n && groups.size) {
     let cands = [...groups.entries()].filter(([c]) => c !== lastC); if (!cands.length) cands = [...groups.entries()];
